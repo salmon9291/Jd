@@ -1,11 +1,389 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hola Mundo</title>
+    <title>ChatBot IA - Powered by Replit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chat-container {
+            width: 90%;
+            max-width: 800px;
+            height: 90vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .chat-header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .chat-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .powered-by {
+            position: absolute;
+            bottom: 5px;
+            right: 15px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message.bot {
+            text-align: left;
+        }
+
+        .message-content {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 18px;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+        }
+
+        .chat-input {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .chat-input input:focus {
+            border-color: #4facfe;
+        }
+
+        .chat-input button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+
+        .chat-input button:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-input button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .typing {
+            display: none;
+            padding: 10px;
+            font-style: italic;
+            color: #666;
+        }
+
+        .typing.show {
+            display: block;
+        }
+
+        .api-setup {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .api-setup input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ffeaa7;
+            border-radius: 5px;
+        }
+
+        .api-setup button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .chat-container {
+                width: 95%;
+                height: 95vh;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Hola Mundo</h1>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>🤖 ChatBot IA</h1>
+            <p>Tu asistente inteligente personal</p>
+            <div class="powered-by">💻 Hecho 100% con Replit</div>
+        </div>
+
+        <div id="apiSetup" class="api-setup">
+            <h3>🔑 Configuración de API</h3>
+            <p>Para usar el chatbot, necesitas una API Key de Google Gemini (es gratuita):</p>
+            <p>1. Ve a <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a></p>
+            <p>2. Crea una API Key gratuita</p>
+            <p>3. Pégala aquí:</p>
+            <input type="password" id="apiKeyInput" placeholder="Pega tu API Key de Gemini aquí">
+            <br>
+            <button onclick="setupAPI()">🚀 Activar ChatBot</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    ¡Hola! 👋 Soy tu asistente de IA. Una vez que configures tu API Key, podremos chatear sobre cualquier tema. ¿En qué puedo ayudarte hoy?
+                </div>
+            </div>
+        </div>
+
+        <div class="typing" id="typing">
+            🤖 El bot está escribiendo...
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Escribe tu mensaje aquí..." disabled>
+            <button onclick="sendMessage()" id="sendButton" disabled>Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        let apiKey = '';
+        let chatHistory = [];
+
+        function setupAPI() {
+            const input = document.getElementById('apiKeyInput');
+            apiKey = input.value.trim();
+            
+            if (!apiKey) {
+                alert('Por favor, ingresa tu API Key');
+                return;
+            }
+
+            // Guardar en localStorage para persistencia
+            localStorage.setItem('gemini_api_key', apiKey);
+            
+            // Ocultar setup y habilitar chat
+            document.getElementById('apiSetup').style.display = 'none';
+            document.getElementById('messageInput').disabled = false;
+            document.getElementById('sendButton').disabled = false;
+            document.getElementById('messageInput').focus();
+
+            // Mensaje de bienvenida
+            addMessage('bot', '🎉 ¡Perfecto! Ya estoy listo para chatear contigo. ¿Qué te gustaría saber?');
+        }
+
+        // Verificar si ya hay API key guardada
+        window.onload = function() {
+            const savedKey = localStorage.getItem('gemini_api_key');
+            if (savedKey) {
+                apiKey = savedKey;
+                document.getElementById('apiSetup').style.display = 'none';
+                document.getElementById('messageInput').disabled = false;
+                document.getElementById('sendButton').disabled = false;
+                addMessage('bot', '¡Bienvenido de vuelta! Ya tengo tu API Key configurada. ¿En qué puedo ayudarte?');
+            }
+        }
+
+        function addMessage(sender, content) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.innerHTML = content;
+            
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            document.getElementById('typing').classList.add('show');
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTyping() {
+            document.getElementById('typing').classList.remove('show');
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Añadir mensaje del usuario
+            addMessage('user', message);
+            input.value = '';
+            
+            // Mostrar indicador de escritura
+            showTyping();
+            
+            // Desactivar input mientras se procesa
+            input.disabled = true;
+            document.getElementById('sendButton').disabled = true;
+            
+            try {
+                const response = await callGeminiAPI(message);
+                hideTyping();
+                addMessage('bot', response);
+            } catch (error) {
+                hideTyping();
+                addMessage('bot', '❌ Lo siento, hubo un error al procesar tu mensaje. Verifica tu API Key o intenta de nuevo.');
+                console.error('Error:', error);
+            }
+            
+            // Reactivar input
+            input.disabled = false;
+            document.getElementById('sendButton').disabled = false;
+            input.focus();
+        }
+
+        async function callGeminiAPI(message) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`;
+            
+            // Mantener historial de conversación
+            chatHistory.push({
+                role: 'user',
+                parts: [{text: message}]
+            });
+
+            const requestBody = {
+                contents: chatHistory,
+                generationConfig: {
+                    temperature: 0.7,
+                    topK: 40,
+                    topP: 0.95,
+                    maxOutputTokens: 1024,
+                }
+            };
+
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(requestBody)
+            });
+
+            if (!response.ok) {
+                throw new Error(`Error: ${response.status}`);
+            }
+
+            const data = await response.json();
+            const botResponse = data.candidates[0].content.parts[0].text;
+            
+            // Añadir respuesta al historial
+            chatHistory.push({
+                role: 'model',
+                parts: [{text: botResponse}]
+            });
+
+            return botResponse;
+        }
+
+        // Enviar mensaje con Enter
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Enviar mensaje con Enter en API setup
+        document.getElementById('apiKeyInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                setupAPI();
+            }
+        });
+    </script>
 </body>
 </html>
