@@ -198,8 +198,8 @@
     </div>
 
     <script>
-        // API Key configurada directamente
-        const apiKey = 'AIzaSyD-0Ad1p6lKBa_iAeUtyZfVWEp-ZSfPp10';
+        // API Key - Necesitas configurar tu propia clave de API
+        const apiKey = 'TU_API_KEY_AQUI'; // Reemplaza con tu API key válida
         let chatHistory = [];
 
         function addMessage(sender, content) {
@@ -251,7 +251,15 @@
                 addMessage('bot', response);
             } catch (error) {
                 hideTyping();
-                addMessage('bot', 'Lo siento, hubo un error al procesar tu mensaje. Intenta de nuevo.');
+                let errorMessage = 'Lo siento, hubo un error al procesar tu mensaje.';
+                
+                if (error.message.includes('API key')) {
+                    errorMessage = '⚠️ ' + error.message + '<br><br>Para obtener una API key:<br>1. Ve a <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a><br>2. Crea una nueva API key<br>3. Reemplaza "TU_API_KEY_AQUI" en el código con tu API key';
+                } else {
+                    errorMessage += '<br>Error: ' + error.message;
+                }
+                
+                addMessage('bot', errorMessage);
                 console.error('Error:', error);
             }
 
@@ -262,6 +270,11 @@
         }
 
         async function callGeminiAPI(message) {
+            // Verificar si hay API key configurada
+            if (apiKey === 'TU_API_KEY_AQUI' || !apiKey) {
+                throw new Error('API key no configurada. Por favor configura tu API key de Google Gemini.');
+            }
+
             const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`;
 
             // Mantener historial de conversación
@@ -289,10 +302,26 @@
             });
 
             if (!response.ok) {
-                throw new Error(`Error: ${response.status}`);
+                const errorData = await response.json().catch(() => ({}));
+                let errorMessage = `Error ${response.status}`;
+                
+                if (response.status === 400) {
+                    errorMessage = 'API key inválida o solicitud mal formada';
+                } else if (response.status === 403) {
+                    errorMessage = 'API key sin permisos o bloqueada';
+                } else if (response.status === 429) {
+                    errorMessage = 'Límite de solicitudes excedido. Intenta más tarde.';
+                }
+                
+                throw new Error(errorMessage);
             }
 
             const data = await response.json();
+            
+            if (!data.candidates || !data.candidates[0] || !data.candidates[0].content) {
+                throw new Error('Respuesta inválida de la API');
+            }
+            
             const botResponse = data.candidates[0].content.parts[0].text;
 
             // Añadir respuesta al historial
