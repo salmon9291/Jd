@@ -54,12 +54,12 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 880px;
             margin: 60px auto 40px;
             background: white;
-            border-radius: 16px;
-            padding: 48px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            padding: 56px 64px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         }
 
         .thesis-header {
@@ -297,8 +297,10 @@
             
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.classList.remove('active');
+                if (btn.textContent.toLowerCase() === lang) {
+                    btn.classList.add('active');
+                }
             });
-            event.target.classList.add('active');
 
             document.querySelectorAll('[data-i18n]').forEach(element => {
                 const key = element.getAttribute('data-i18n');
@@ -314,24 +316,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('language') || 'en';
-            const buttons = document.querySelectorAll('.lang-btn');
-            buttons.forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.textContent.toLowerCase() === savedLang) {
-                    btn.classList.add('active');
-                }
-            });
-            
-            document.querySelectorAll('[data-i18n]').forEach(element => {
-                const key = element.getAttribute('data-i18n');
-                if (translations[savedLang] && translations[savedLang][key]) {
-                    if (element.tagName === 'UL') {
-                        element.innerHTML = translations[savedLang][key];
-                    } else {
-                        element.textContent = translations[savedLang][key];
-                    }
-                }
-            });
+            changeLanguage(savedLang);
         });
     </script>
 </body>

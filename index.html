@@ -24,11 +24,11 @@
 
         .container {
             background: white;
-            border-radius: 16px;
-            padding: 48px 32px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            padding: 56px 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             text-align: center;
-            max-width: 480px;
+            max-width: 520px;
             width: 100%;
         }
 
@@ -103,29 +103,29 @@
         .social-link {
             display: flex;
             align-items: center;
-            padding: 16px 20px;
-            background: #f8f8f8;
-            border-radius: 12px;
+            padding: 18px 24px;
+            background: #ffffff;
+            border-radius: 14px;
             text-decoration: none;
-            color: #1a1a1a;
+            color: #2d3748;
             font-weight: 500;
             transition: all 0.2s ease;
-            border: 1px solid transparent;
+            border: 2px solid #e2e8f0;
         }
 
         .social-link:hover {
-            background: #f0f0f0;
             transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
         .social-link.instagram:hover {
             border-color: #E4405F;
-            background: #fff;
+            background: #fff5f7;
         }
 
         .social-link.video:hover {
             border-color: #667eea;
-            background: #fff;
+            background: #f7f8ff;
         }
 
         .social-icon {
@@ -239,8 +239,10 @@
             
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.classList.remove('active');
+                if (btn.textContent.toLowerCase() === lang) {
+                    btn.classList.add('active');
+                }
             });
-            event.target.classList.add('active');
 
             document.querySelectorAll('[data-i18n]').forEach(element => {
                 const key = element.getAttribute('data-i18n');
@@ -252,20 +254,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('language') || 'en';
-            const buttons = document.querySelectorAll('.lang-btn');
-            buttons.forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.textContent.toLowerCase() === savedLang) {
-                    btn.classList.add('active');
-                }
-            });
-            
-            document.querySelectorAll('[data-i18n]').forEach(element => {
-                const key = element.getAttribute('data-i18n');
-                if (translations[savedLang] && translations[savedLang][key]) {
-                    element.textContent = translations[savedLang][key];
-                }
-            });
+            changeLanguage(savedLang);
         });
     </script>
 </body>
