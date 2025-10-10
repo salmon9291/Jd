@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyecto Gustambot - A Augusto</title>
+    <title data-i18n="page_title">Gustambot Project - A Augusto</title>
     <style>
         * {
             margin: 0;
@@ -20,6 +20,36 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
+        }
+
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .lang-btn {
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #666;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: #333;
+        }
+
+        .lang-btn:hover {
+            background: #333;
+            color: white;
+        }
+
+        .lang-btn.active {
+            background: #666;
+            color: white;
         }
 
         .container {
@@ -98,29 +128,94 @@
             .video-title {
                 font-size: 24px;
             }
+
+            .language-switcher {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 20px;
+                justify-content: center;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="language-switcher">
+        <button class="lang-btn active" onclick="changeLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="changeLanguage('es')">ES</button>
+        <button class="lang-btn" onclick="changeLanguage('pt')">PT</button>
+    </div>
+
     <div class="container">
-        <h1 class="video-title">Proyecto Gustambot</h1>
+        <h1 class="video-title" data-i18n="video_title">Gustambot Project</h1>
         
         <div class="video-container">
             <video controls>
                 <source src="attached_assets/XRecorder_20250913_02_1758853886006.mp4" type="video/mp4">
-                Tu navegador no soporta la reproducción de videos.
+                <span data-i18n="video_unsupported">Your browser does not support video playback.</span>
             </video>
         </div>
 
         <div class="video-note">
-            <strong>⚠️ Nota importante:</strong>
-            El audio no funciona correctamente en este video. Estamos trabajando para arreglarlo pronto.
+            <strong data-i18n="note_title">⚠️ Important Note:</strong>
+            <span data-i18n="note_content">The audio does not work correctly in this video. We are working to fix it soon.</span>
         </div>
 
         <a href="index.html" class="back-link">
             <span class="back-icon">←</span>
-            Volver a la página principal
+            <span data-i18n="back_link">Back to main page</span>
         </a>
     </div>
+
+    <script>
+        const translations = {
+            en: {
+                page_title: "Gustambot Project - A Augusto",
+                video_title: "Gustambot Project",
+                video_unsupported: "Your browser does not support video playback.",
+                note_title: "⚠️ Important Note:",
+                note_content: "The audio does not work correctly in this video. We are working to fix it soon.",
+                back_link: "Back to main page"
+            },
+            es: {
+                page_title: "Proyecto Gustambot - A Augusto",
+                video_title: "Proyecto Gustambot",
+                video_unsupported: "Tu navegador no soporta la reproducción de videos.",
+                note_title: "⚠️ Nota importante:",
+                note_content: "El audio no funciona correctamente en este video. Estamos trabajando para arreglarlo pronto.",
+                back_link: "Volver a la página principal"
+            },
+            pt: {
+                page_title: "Projeto Gustambot - A Augusto",
+                video_title: "Projeto Gustambot",
+                video_unsupported: "Seu navegador não suporta reprodução de vídeo.",
+                note_title: "⚠️ Nota importante:",
+                note_content: "O áudio não funciona corretamente neste vídeo. Estamos trabalhando para corrigi-lo em breve.",
+                back_link: "Voltar à página principal"
+            }
+        };
+
+        function changeLanguage(lang) {
+            localStorage.setItem('language', lang);
+            document.documentElement.lang = lang;
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('language') || 'en';
+            changeLanguage(savedLang);
+        });
+    </script>
 </body>
 </html>
