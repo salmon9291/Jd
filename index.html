@@ -13,8 +13,8 @@
         }
 
         body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #fafafa;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -23,44 +23,45 @@
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            background: white;
+            border-radius: 16px;
+            padding: 48px 32px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
             text-align: center;
-            max-width: 500px;
+            max-width: 480px;
             width: 100%;
-            border: 2px solid #666;
         }
 
         .language-switcher {
-            position: absolute;
+            position: fixed;
             top: 20px;
             right: 20px;
             display: flex;
-            gap: 10px;
+            gap: 8px;
+            z-index: 1000;
         }
 
         .lang-btn {
-            padding: 8px 15px;
-            background: rgba(255, 255, 255, 0.9);
-            border: 2px solid #666;
-            border-radius: 8px;
+            padding: 6px 12px;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
             cursor: pointer;
             font-weight: 500;
-            transition: all 0.3s ease;
-            color: #333;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            color: #666;
         }
 
         .lang-btn:hover {
-            background: #333;
-            color: white;
+            background: #f5f5f5;
+            border-color: #333;
         }
 
         .lang-btn.active {
-            background: #666;
+            background: #333;
             color: white;
+            border-color: #333;
         }
 
         .profile-section {
@@ -68,77 +69,69 @@
         }
 
         .profile-image {
-            width: 120px;
-            height: 120px;
+            width: 100px;
+            height: 100px;
             border-radius: 50%;
-            background-image: url('https://instagram.com/favicon.ico');
-            background-size: cover;
-            background-position: center;
-            background-color: #333;
-            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 24px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 48px;
+            font-size: 40px;
             color: white;
-            font-weight: bold;
-            border: 3px solid #666;
+            font-weight: 600;
         }
 
         .profile-name {
-            font-size: 28px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
         }
 
         .profile-description {
             font-size: 16px;
             color: #666;
-            line-height: 1.5;
         }
 
         .social-links {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
         }
 
         .social-link {
             display: flex;
             align-items: center;
-            padding: 15px 20px;
-            background: white;
-            border-radius: 15px;
+            padding: 16px 20px;
+            background: #f8f8f8;
+            border-radius: 12px;
             text-decoration: none;
-            color: #333;
+            color: #1a1a1a;
             font-weight: 500;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            border: 2px solid #ccc;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
         }
 
         .social-link:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: #f0f0f0;
+            transform: translateY(-2px);
         }
 
         .social-link.instagram:hover {
-            border-color: #333;
-            background: #333;
-            color: white;
+            border-color: #E4405F;
+            background: #fff;
         }
 
         .social-link.video:hover {
-            border-color: #666;
-            background: #666;
-            color: white;
+            border-color: #667eea;
+            background: #fff;
         }
 
         .social-icon {
-            width: 24px;
-            height: 24px;
-            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
             flex-shrink: 0;
         }
 
@@ -148,30 +141,28 @@
         }
 
         .footer {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #ccc;
-            color: #666;
-            font-size: 14px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+            color: #999;
+            font-size: 13px;
         }
 
         @media (max-width: 600px) {
             .container {
-                padding: 30px 20px;
+                padding: 32px 24px;
             }
 
             .profile-name {
-                font-size: 24px;
+                font-size: 28px;
             }
 
             .social-link {
-                padding: 12px 15px;
+                padding: 14px 16px;
             }
 
             .language-switcher {
-                position: relative;
-                top: 0;
-                right: 0;
+                position: static;
                 margin-bottom: 20px;
                 justify-content: center;
             }
@@ -213,7 +204,7 @@
         </div>
 
         <div class="footer">
-            <p data-i18n="footer">💻 Created with Replit | Hosting on Vercel</p>
+            <p data-i18n="footer">💻 Created with Replit</p>
         </div>
     </div>
 
@@ -224,21 +215,21 @@
                 description: "CL",
                 follow_instagram: "Follow me on Instagram",
                 noetic_ai: "NoeticAI - Ethical Personality Modeling",
-                footer: "💻 Created with Replit | Hosting on Vercel"
+                footer: "💻 Created with Replit"
             },
             es: {
                 title: "A Augusto",
                 description: "CL",
                 follow_instagram: "Sígueme en Instagram",
                 noetic_ai: "NoeticAI - Modelado Ético de Personalidad",
-                footer: "💻 Creado con Replit | Hosting en Vercel"
+                footer: "💻 Creado con Replit"
             },
             pt: {
                 title: "A Augusto",
                 description: "CL",
                 follow_instagram: "Siga-me no Instagram",
                 noetic_ai: "NoeticAI - Modelagem Ética de Personalidade",
-                footer: "💻 Criado com Replit | Hospedagem no Vercel"
+                footer: "💻 Criado com Replit"
             }
         };
 
@@ -261,7 +252,20 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('language') || 'en';
-            changeLanguage(savedLang);
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase() === savedLang) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[savedLang] && translations[savedLang][key]) {
+                    element.textContent = translations[savedLang][key];
+                }
+            });
         });
     </script>
 </body>
