@@ -200,10 +200,13 @@
             
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.classList.remove('active');
-                if (btn.textContent.toLowerCase() === lang) {
-                    btn.classList.add('active');
-                }
             });
+            
+            const activeBtnMap = { 'en': 0, 'es': 1, 'pt': 2 };
+            const activeBtn = document.querySelectorAll('.lang-btn')[activeBtnMap[lang]];
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
 
             document.querySelectorAll('[data-i18n]').forEach(element => {
                 const key = element.getAttribute('data-i18n');
